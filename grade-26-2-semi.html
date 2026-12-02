@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>반도체화학공정및소자제작개론 (101·102분반) 중간고사 성적 조회</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: #ffffff;
+    color: #111111;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px 16px 56px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .header {
+    border-bottom: 2px solid #111111;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .header .meta { font-size: 12.5px; color: #555555; margin-bottom: 4px; }
+  .header h1 { font-size: 20px; font-weight: 700; color: #111111; }
+  .header p { font-size: 13px; color: #444444; margin-top: 2px; }
+
+  .section {
+    margin-bottom: 28px;
+  }
+  .section h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111111;
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .field { flex: 1 1 180px; }
+  label { display: block; font-size: 12.5px; font-weight: 700; color: #222222; margin-bottom: 4px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #777777;
+    background: #ffffff;
+    color: #111111;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: #000000; }
+  button.btn {
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #111111;
+    border: 1px solid #111111;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  button.btn:hover { background: #333333; }
+  button.btn:disabled { opacity: 0.5; cursor: wait; }
+  button.btn-sub {
+    padding: 5px 12px;
+    font-size: 12.5px;
+    color: #111111;
+    background: #ffffff;
+    border: 1px solid #777777;
+    cursor: pointer;
+  }
+  button.btn-sub:hover { background: #f2f2f2; }
+
+  .msg-err {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border: 1px solid #111111;
+    background: #f7f7f7;
+    color: #111111;
+    font-size: 13px;
+    display: none;
+  }
+  .note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #555555;
+  }
+
+  #result { display: none; }
+  .student-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .student-bar .who { font-size: 16px; font-weight: 700; }
+  .student-bar .sub { font-size: 13px; color: #555555; margin-left: 8px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    border: 1px solid #cccccc;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  th {
+    background: #f5f5f5;
+    font-weight: 700;
+    color: #111111;
+  }
+  .summary-tbl td.strong { font-weight: 700; font-size: 15px; }
+
+  .chart-wrap { width: 100%; overflow-x: auto; margin-top: 4px; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 12px;
+    color: #333333;
+    margin-top: 8px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 11px; height: 11px; display: inline-block; border: 1px solid #555555; }
+
+  .absent-box {
+    padding: 10px 12px;
+    border: 1px solid #444444;
+    background: #f7f7f7;
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+  .footer {
+    border-top: 1px solid #cccccc;
+    padding-top: 10px;
+    margin-top: 28px;
+    font-size: 12px;
+    color: #555555;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="meta">국립부경대학교 화학공학과 · 2026학년도 2학기</div>
+    <h1>반도체화학공정및소자제작개론 (101·102분반) — 중간고사 성적 조회</h1>
+    <p>담당교수: 이은광</p>
+  </div>
+
+  <div class="section" id="loginCard">
+    <h2>본인 확인</h2>
+    <div class="form-row">
+      <div class="field">
+        <label for="inpSid">학번</label>
+        <input type="text" id="inpSid" placeholder="예: 202312345" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpName">성명</label>
+        <input type="text" id="inpName" placeholder="예: 홍길동" autocomplete="off">
+      </div>
+      <div>
+        <button class="btn" id="btnLookup">조회</button>
+      </div>
+    </div>
+    <div class="msg-err" id="errBox"></div>
+  </div>
+
+  <div id="result">
+    <div class="section">
+      <div class="student-bar">
+        <div>
+          <span class="who" id="resWho"></span>
+          <span class="sub" id="resSub"></span>
+        </div>
+        <button class="btn-sub" id="btnReset">초기화</button>
+      </div>
+      <div id="absentArea"></div>
+      <table class="summary-tbl">
+        <thead>
+          <tr>
+            <th>내 점수 (만점 100)</th>
+            <th>순위 / 위치</th>
+            <th>전체 평균</th>
+            <th>중앙값</th>
+            <th>최고 / 최저</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>전체 점수 분포 및 본인 위치</h2>
+      <div class="chart-wrap" id="histChart"></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:#d9d9d9"></i>전체 구간 인원</span>
+        <span><i class="swatch" style="background:#222222;border-color:#000"></i>본인 점수 구간</span>
+        <span>--- 평균 (19.77점)</span>
+        <span>··· 중앙값 (19.0점)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const META = {"n_total":33,"n_taken":32,"total_max":100.0,"avg":19.77,"med":19.0,"max":47.0,"min":0.0,"std":11.59,"bins":[{"lo":0,"hi":5,"count":4},{"lo":5,"hi":10,"count":3},{"lo":10,"hi":15,"count":2},{"lo":15,"hi":20,"count":9},{"lo":20,"hi":25,"count":6},{"lo":25,"hi":30,"count":1},{"lo":30,"hi":35,"count":3},{"lo":35,"hi":40,"count":2},{"lo":40,"hi":45,"count":1},{"lo":45,"hi":50,"count":1},{"lo":50,"hi":55,"count":0},{"lo":55,"hi":60,"count":0}],"upper":60,"bin_step":5,"salt":"12af0385c69d48e7d239b8da8defb793","iter":30000};
+const VAULT = {"b5ccdffec1412775d98a961ceb5e21a6":"MVTtUTX/z8hBxYqNd8bUXDHpSJYkdzCaBIlLifs3dBw5MKA1tp47AKK4Rhuf+jM28D+/8QVRrUnuMz8dxErx896BEQius783MKdPhiAJxSf6pJqz/p42l7eUhSaXfSE3/TorMtSWXxcAz09Llh0Vb9gPUv6yQ63ro0uuUzxMt8S4fdrNeBtapo4y/XjseY26eSafhEmiSXIjlNzEtGjmUHGj4W73uurz4YHtHllUdg2l9Vtyy3QOeSJVxNAokyY=","52724f498d2b17ab5597a8a7df012325":"iTyYPEl9re0uhYBsuSA3A6gQLDalbIcw9jH6TBuRFhxNnmoZPLhtzEDaS1lRbZFEIGkzOh7doB1ismm9sHcVxE8BR1cwxplJpNwNbHaeWLRLvoKoC8YYSEMaRlDYSjwHmR3nGH8OqvILdV/vp9JgOIosWPT8Kmk0ZDuzAoiDPXqzl0BH261FHHgTg+BCVdt6DDMW6z7u+vRABgKm/e7ypyWtqB4keiaExXS8YZhQb1ibD14NFwIlawyTw3HwmA==","29676ddef1925a2657a6c4d980720b84":"cL2Ztb3aikn5YrZ5AVy/QNWnifcKThN1jba/E2K+7iN7tDvreL2pdo39xsKQ4FtgSc7cL7RRCP2dFbfmJw7YWNZ+z41S0oDRe6kV/RyT33pU2u3kOcFh0oWNVZYE0yjiyVmQb0He+wnnDfae+rORvpw2D8+WDhgeoQe6rKCxVruV5L3mfwAEWbcMG3o/Fg2fRAOMHQXpz3WqEUSg0aVoJj31yXrIPHiqvkfJyYa67aPqUUf0Vd402muTZcfQJw==","a3894c5c4f61410d04b11c88a8e8026f":"gLweje5Db/x3RPKhEsUQzWPFKPLelihhd+tXKfhEkYdE3oSbUT3sN48cPPvhrmDxXd1dNyvv9Z/WWjZenpWW+YXkMh5A/++QAxDCcOgntz25KoN3d/i9+fzl0mywErIdc6tQhSmx9BSErQ/fHzz5NUm2BfatC0GWkbIaRZi3SEWPzEsGkG0z45RXLPoXXu+yLPzhxpa8o86okfAJRS0dGkQDJLtD46YbFB+LFExVobYX1mtCcCl7Qca3Q8bF4g==","504d68d80fc638608c8da5b667938e50":"UiFKlEDF4ig93s9ZpXOvc026QPqC+GLYZvemiXoOT11NUmeAvWsNwWU3KMAQL/wehTZk24C+LYR3X3XeKyYDIn5N6X8/wvIoaU6fD8Xtq9J6v/x+eWWNiLLbiM8GBjVU6xBrv72fXxXbmwrlaL3+V1We2ok2X8VNjNOijTI/UouuACVrC+zJSevuxeYPz4DaITMC4k0t3Hab93MxNIOdXAeQPXQSWcSK6HQ3oUbZxps+XPsGzv5hh8OFO8TuvsEJ6gE=","d0bde026400b886ea2513241ed30e942":"S69VCeF4mkLXEzxMR0XNW5A0DDiUPX/Nop8PlOXk5l6+URadGBJH3hYPhcQUzo+j/N9c0iF/pCku7ZxcOfF6silalEXb7EMeHZVUlkIPu3Opmw6mvaCGguLuYwywxEVut9bXIVEDpsjUdv5trAl4KT6VxSlBGsAKYlfli6Tr0ZoVmtg2UURYkrSRhm0VBH+gIoZt+Su/QkXEQIlRc43R5P+2gw4yIBgWG44BLQ9OpK9YIGAaSHOLks4g9JeFa3Q=","04c9a8d4a173298ca7b21f0c16f4e149":"xI5j/sS7SK7RKDYOkmTPz8hH5IJbhohyC4qLhVDjwxFqr0dpX8ZcY22GbA4Y55e/eWgNtPFxESnxWkh2VFxAxIRn8OYJINcLS3VD6bT+8P9XQ+taHf8v0RI5u6veA0J6UELw7UPbxuo6lFc/Tkh9438gVfMa6fdM8heKo0yH8x5guLxKF04XOIrtErFp6ITYtWlCMVJSoHwZVyUnHf97A8y1RRLbpz1S90BwwoNy02x9rPdhkAEN2eUchwFXVg==","2855fe1d0254ab6c4f9a91ad40fb0373":"8fktoqisgNLbKDrUMFKpuVOK1lb1F+fp37hMccHi+g2zvFjnj/fUCrRmnzt14MfFkG5aGmrSEO+nv9qeuW0Z/+sSV8pH6n2o3Ey5cdPPullRQszlLxHKDqhz58FtI1GZ4i0SkR4J7zUOug6LZ7otAgE5w60SxC77nPRw3V0LUgiqFn9+5+yynnWYRyDJY3b+djeg49Rl8YlRA2OH0mf2T7L4cjybBxqpBZ3ZvFHwzNYjUFlABn3/1FBFhhTk8HM=","12c99481de59bbcec5549fc206435c16":"bymnR8n6uaVlD41drzJJkBMyW17r1kRH3hydqG7ANwbgFC4HA3IOUwHnw6QclWb/Vu7DViT8uaqTEqj8KlmIsn2NxT93ElMN1MMrtNs4S7xtpfu0aTlEYp97Ht5ELoChABA+6LAyGLekpP8FrpROKRZCTObC7xukJmO6uEIfTesmzFmPP2eIm/OWeTEWpIX1wYmhOwiMhKmGCEsJJhnrvG7yMd08k1Nk8ieXK4c83+rxhwnMIK/5TVworjL51MI=","e18519c3b7b4bbd1bf6d61cdfb7d8d6b":"aaD6mholMyYgE0i73wgr9lSZROaP/6yT3KbYMWo1tAjsBf2qlZCtUtMVN1R314p5+jwRtHFkgeB3zv/FIyZUg+5ZNOVaVdSn/6qEfLxWczmCCLAQe9HCc5/lqgY8vnnaXKwp2kLfUncbTBc1+EnUdO/mg4EYOENd4EyILbFyWZkBOLLES+NzT1GhYNlQRzNLdtY1iAkNJB+AtoHCks5dd/E/vccv2xY+4oZjaRlCf7Is38zmsh+U8goZqPsQAA==","2e19b526f81b1619e47d58815813b413":"DiZ8gGh3PEQu4I0GxhwrSpAOJ8jshhij6iBCk373cHH2AohRRhlZqk39megvxtfsWTeNkfvA+GnP6xWlQYpi1WCthvoJjvBXor65sZ7aX0CVmBZY2G/QKG2pTI6D9yRmQrfzVeBGn5jD2s1UREttpAF4Rp0amWe7wVztJ8R0bmoeHsRG4Htg6HYwHZxE/LhujkU40HPd8nFWh5v1BBTgZ6yhSthssLWHvWMxCAoeddjICLJEQh9+xbKDZ2js0wU=","d7cc4db3b134a13ca9544c4906fb4db0":"RYwe9dTLmrCs6lpSKnJYQ17aOl5idnoeyYMHg63g52fK5QWfsPvN8WJpiDPEW2czsvnxFNtxvGGEMKE9CknU4B9UoxcZh2QHebq0wuanp23BB9myAQm+r9r8k3dJ7JQVQZwZqrIvo+3VerVWBsDqIvlMWEOvL6IERwlGD8AsV5A0N5tNQ3oTnhLoQ8DN1VNsuio1KwUOnoIaghVYZaSO1s9+Na4Z3+1VV53CrrvPd4oWe+QOQsAdE5c3VAkZ","59ac418b7d17cfdc03ee077d77f1dda9":"MuVdInqAFC63tkBCmjih+NwTM3GzA/erDWguBSJx+TAHgO+T0uVFL6PokrMvKxlISwAOj1mcmp8k5ZYLgZhg2DzKoQM17dHW3IWv53VWwnQWCiDHtND1GEpeeYvpMzVhrVfk+Yv1OtVrV/Tyn289Mr/W6vgPgdXFai/N1VTgF/XxfakO32MdA8h6pZoZTMBaTSdTBt4kvRAf8iWwVq+O4mKV/vKBngjP+WvpmJZNC7MSGbY/gN6p5n4gvxiANBw=","e3701bf54ecfd528e18d41addc27e4cf":"P+dtzckCeB/TSqOKOVKNF9tJ4OfG4Te0ZPqm0Z362glbstdILcvyU/EdbxXzY4daVLRMUI/BUSE6VaNrxsL6bc2cxfysHVW7J1G/G/xp0Upy85YUYDfSXMstOqy9pFqH65qO2zamhxInNFgnfObBWgQrMB+gwbAu+D5l1arp1daCA+KJZ6FI2flWZ6///f6nApuQZs+kcO456TTgtQLRnTSazUhWZUOSgguzlx2US8aKj/RZ8RT/yfs5jHWJJw==","e0e6090bf9ef71e92d5add83f2a254e9":"pZNcJ6mC9+xybn7xkZiAWOdkR2KcjS317K9sflFliJoV90dwvJSz9/KWPOsUyU414WYU2D5f8B+vX1pc1Ck91RkFNgLI/SYvkX2lgFmSmY4xhjtAuMYisa3nh+V3TpU5RatOeMyq04HVCtkgQ4ZfOZ7EDVx1WpiAkCI8lbvV0hvcRGkwtx0pLT2UCsSTnRDRvSBhvOEXQlBON3dAG+EVmVleHUfHSThIsaWdo82VahpKansKv+DSVn7MbIKY","f10fd3a632b20be58c9e056de737489c":"i3hPRBWrLVdymCUprkXaMA/LGqRS6WZAP4HLzETUbPYvfwxtPAL3QdNTGjti+SF2zJfp6OCleaJf/QqGeTAc9g7CIGSA/XCC3vtOtSvk67XYnNNSgOG2Ka8oZeXVXClzFrZLIf5fwGe34pQ33jI9eUOVcLCAx0nDISGgWT2JIjDlR6pe2x3lyURTSeUhIY4SlTXuOIs5CPeV3D6I6odupp/AlSQgAPPWc0KsxCzhqoTUTkV/YSDUnNKz+OT8NqM=","729b355dadcf49654520846c78a2f2b4":"O0xJWyrMjDf3O+a3Ui6o8FF3ReKpqA/7VZCY2pPtFTQ889N/wXG3wQ2yvqHEV08g9vruov07Kt97WYXZxfNBUVnTMZjYgT5N7j1scQxya7fot/upniw+oEUzDV3Y5gWYktiuWzg+A+H0cSLfr7+7huOgyUabf40pFE4/BXEfPLd8lHejmXGGTQNSoS8pwFpUoOgyWiyA+FqGI1Q58oymH45gLmRmEJAbb3dKGdw/1Ip6W9OkUjk4q1gUT+rQ4ZQ=","0f7a06a39a575746ff418c1b5947dc79":"kkv2wxf2yKjPK261PyvSNjTRKzc0NbVeiUoKZqYxtVxB6RXCgrKbVh7iLHvSd9akAXH6DNylp32mwR67IZCizJWqXB3KXc3FGGXhD8wvQq3B1HN8mdUaxNbLKoHdU1kZI8KnsmCsed1b1h9AXJZGpReUGoX7BQwA/s0T536a1tOCTDuxZeFBAWN5GoqCu/VQGs9jG7ghOuLRaUS/k9anKs1bYbr1sytCqsrZgZhoXG3hmOm+U4MmGqCeG2H85g==","2cc6dc81b90521d3a1c6d11a0248a8ac":"PV1JkHqbIzoQEUXVbGOU9lI0mZHD8slArZqilAXlmyFam3/026LYkD/brASj3Vz3TtD4xTrWfW8jp8a9dXXTCf65LiYMk3leYksIbJF4xQGUxH2kPDmpbKIBKJFf3/rQh4gzTGFfW4TsrE6U1R31/yH+lgbPceXkqu+uuU9k70uvHQiIayvhtvwp/Er6B4zNYnTX9MKunwn4tZLzh6CAP3yRQnP4lwLhzTQpu8I+LiWYz2qBS/a4314oXNYP3w==","06cc9381d022b7f767e31b10fdd40373":"uCdYmYnjQoqfmwVnWCm15H3gVcSSHZ+7L8+CGrasOGrb/9wNMV9MxkVzH/JbNsvUqPOxq6pFzuXpPayxcX0DPZ5u+9qLldvI5NE7KgU/sJhzqhehLGnMmvTfxp1RaI3M6uockJdJYJ6drpPfI1QGcs6YpPjRkqHAhv1JYjUkspsvkISWcXWWDMNqz06fHBKDxSd6i6Rzi6kwna/MNELt6O7ocTYwmEplofFYMQDHGKxTR2jDhnFrIrBO2EDzWw==","792a3ec835caa7b4dc4d5614cc4dd4c6":"zFNP2WWS0piOgCbskrirWnGwgFs0a3Fjou3+A9oVlKZJ4L/KtaGvlehpDfiiAky+jQTp7Pf+UI/cLEJW30htbL6KFTm3FXHh/AAObXV0csY8gI9Yvy0fEaQ78rY/i9R7jhoZRrHuTARL79gaLWvVnateI5QH5tCRFBZcpJn2Ly1zr55Vlj0QTX+drGNfqctsZsnAPOiNPcQ4ggorFZ7hSP4Cznltcx6YP06d/0janNMjrdDwc4FIULT1RI10FPk=","dbe75c6c5c50dbb7bf1120c5e955993d":"1TVV8vPvzEwTjui9F0UkGmoSn85gmctbgOj58oxfJBQ0m0WMaonmAe3a7CbiUD0Ue6J3pHGHEbVPcCNsNWkXNlEnt48uAl5AgSNICfEAQaYfRhze7+D3yS7spvBVMNU68IqQX3K/Fr/ggOrNEAihUk7PdGcpY+Vsb5GXOzl04sevMspobBxueqw+dvd9e83AaZS0A74OZdZ8ZWv5hGs08QeVJPDdA+iEMPFXv4Cj+PnFj8skzYNYpmuOnZN8nUo=","11a17afa1c1551384ff232d2eef1c119":"XDu10oGJVD/5W9bpAyDn9+zd8Etk51YoK8menMsSDjAasBHv4pF0g2C1veVl6QDecul1lIagG3BJ99Z6BwsTHtPDllQQl0RQx8O/XLuWCwfqgieXHsKAIABglFHj0rdk2KOl3hiT74eLDyI5eJ8I+x8Dfv82op+hxwaJ/qtcxE3HZvgKVlVGbcyarCMhAuT8LkBPUt+csM0qdFhAaj7Yy+QywZuh0gqXH4Rmmb6e8x9Wp107l8yKuWC0dkXEvg==","6cd16530e2753aa20443b88e49187ab9":"NYjm4v26u7cjSkdnJQL2FZJaxkPGvljLFBHO/d1d+XX8/ydtFdSvPO+k9fUTIAhaYJ307+hnIEYA/aNTXgmsWa+HjL4UZwIxUczte28R78lnzrVD9ToTVfLxnb5Ra1wLCSpLIm1oYPdUyw+FFkYlXXd4H+P+d+2wSq2ZkjH3WZ6EBhE6uGwJuSsffgEfi6uM36NA4VQ2RAfZbvWjqQPpUOYB/Btio4WCNhCwQgQVY3nLxxGw42/tZHez8Cdo","5fe4404930289038373060ad21fadf96":"UiJZ2SARBcrSesR/JhNrVFplGTVcTi80Kn6vLEEs//flJWAXrNiv6XWDuA+/rhLiZDbw6zNSg6/W8T5YRX2+6VvmxoI7uRQc0HSm4AtXtDboJgHxpmUtcD602F53XTs1G/aNNql0On0cF7ifyo/gXCmPfhSgsd1mLTvamvIW5YyHaAyUaUAk60AduXI3K4p18SGMAidwPdIRNP6GSt/jNkgsUeJ//tSypEtkb4mOJz1CyLOIsBaT8J043PQ8Uw==","a66ebac57c99abcaf5c5a3bd2c739ce0":"FLCynux9YBqmRtmdIDdJn+DO51ITpEXAzGwy9Fdb+xRhIDmnLv3zHmjhZY/ykJzLF5Nn2bS8uzO6KZsJt8I4dLpY+FcrfJ1vo7/mvwwCWcx+DwRYRSXbjN0jZmMFVrXcWlwC0qn1Xio02NkLMbYuPjxGduuBbZyxy16N0CUp5Lre/2sIiEV0qgyjoHJOU095LFnKPw4766NQEgTYaAN6g1IvHEataTvWtycOEg/GeovKZSP7o1vZVJ2ULj8Sodc=","82bf0cccf4a664557ac8e47ddc247c42":"EltVjSZqi0WxV1ABrbJ1sSlG7sHoiVBBUgHAvjoygs5ftcQqjJDT2Oeu3ivKSOIHUojyEXpfIFOCf5QBNjgxV8HiCkzGXNLJiTmPsAwjgtVdDFFtHIv+fN0wqhA1awHFccujYCkkey99T9ubTacfrWYA76Qk3IzXHN9NkaSvScGSFshoGWqgSh7cL5C1cfHOzVZbcpLUCJ/BmsvNZGmOzQJ5BtS6bULz8QYzX4mLL1MRGqKSGt4Lw8iL5x5hzA==","594e8bc7918f354848e9eaa603979dc7":"lHtBQH/hIR4nqMmDtJrw85+t2MKpz0f8uh71dvsGyp+PSOyCF0OR8Iz86fwqmBAahwA6NJ034pPbk9Lsam2q4Jlm1CMxvm1BHnZS24pSLt2tekBLOTiV/jVWQQ5wL1gOdKWHJnE94uvMx760AA+P2FCDdE6ooaMSAdluNihDnXszYq4uLREvbXNi6+64wlcEfzTJOjeSwcnv199NL19SNsjloPWcvMPGY71+VA/o9zr1A7zvA9mVdoekXJceUVo=","a311e0d3248c9500ee1273fe6eb7f103":"0fZiBCeeghQ6iE3gRQqqhmFnkCw40YCbE2TnVgeGFDW5FGHRBE3w5qllHrVj77mCYEFLEBdDuidaNyLJ2qNQveIiLvXmQWImndz2ngIi9H42jhBI+64FZfKoLf+i01qJ0DlvWIZQgGZrm9/tlZvGD7ws2euxoHgGP6imn7HfN7i/zs74MftIUj7e8xBAtaccfW7hoekrBPMQ2Rjrj4I2o2rlti9jVMkGMc6hUpOUIOVS2chJ0hkVWetXTdWmPp0=","1c24afd7337b10e462734a6c2adead90":"qNetqunuB2g6hvJDEFo81mVZenZDw63ReLG4OhARsdIaqIFSX7iF0vAu9plV3/QBdoLUg6qlH22E7mNiXwOFap7A5oYkiIaHm/N3yt2R1Z961wZITyatyaFHfTbOVBnRT7ES4zSF4VP+f9x0tXe/y/gmB6xhnHiWBfqo5bwd6Ld2qnYBOHj0dZ0/WG4DCVJZb0cpG7zPR+gpt5TWM9f85awWeScsXgIkrdcFwoZgvSyTjP0zii91IjlXpzl84YU=","6ad959630e3b9e2fe230a9cce4dd398d":"Q4olSCmyFl7ANNtohOqvHivt4f8wEcGJRuZJcioyKsc9Vu+z7ZrDJuXYOQmrYYIKcJmt6txJpFkGCEho9CAMT8buP8Yp3lUCP7StPMjSPF5GlZ0WPww8QMM6/CXOIMIR/kt/Sy/1MCSlKIPcqjwu+iXV4aznljGPRH9qLITVF3LhhxL11vvS1Xi/OwXeDWUfCKYd2jwOml3m3+DDl108rC/QDd4gQOvsMy42ueQKTPJ/6G52UnzD9xrfxSrelxE=","22d4dd4f3a89321959e1a2f1adf5f11d":"F21VtTR9FMMPrxbAnTCFwkAAVhHx785EOxq8tT3bgbmsfmqqeIFj5DFP9HQzb7xV1G6QS4Bn7BdiXhpdA4oJL0p3+S6HLVeQp5F9seftz65twQp903rDcxVwajsDTp9eYQql6RYb1uRDKMjeLjF1cweMaAiFGXS3XZrX3ZqOZ+PuWCnDAaN58o/LW2Lh35DzqI59VsV6dCa7JSFrNWizXKrtNG+c3asJ6ce4Z9JmCCmj7cSnuFePNsN1zKGxkQ==","891cba4d4a00dc5bc8b657dd0af57946":"UkBoMax5jWPnN8N8k8EHEV8u73gXxkouDqN84BotGxmplyyUHHhC9cl0c/o7CiXrwrKWQmyD0dlxHXv+HjbqwVp2AfTW48z1uiQKV3TcAcbOE4F3TRf2YRF7gcMPRvL2uLvUc5Dr1KnZceM6+z+fbVNSNlKigUhVhB6bXKI839SuuOhPDnM7B+zhutcmf8CSgeR5xHQ5QrkcCQcqRUn1ICFWSHgqRnpFpuzm1vuwcjlWtk2FZcCoaQ/mk3cd2uo="};
+
+const K256 = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+]);
+
+function sha256(bytes) {
+  const len = bytes.length, bitLen = len * 8;
+  const totalLen = Math.ceil((len + 9) / 64) * 64;
+  const buf = new Uint8Array(totalLen);
+  buf.set(bytes); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+  dv.setUint32(totalLen - 4, bitLen >>> 0, false);
+  let h0=0x6a09e667, h1=0xbb67ae85, h2=0x3c6ef372, h3=0xa54ff53a;
+  let h4=0x510e527f, h5=0x9b05688c, h6=0x1f83d9ab, h7=0x5be0cd19;
+  const w = new Uint32Array(64);
+  for (let off = 0; off < totalLen; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const s0 = ((w[i-15]>>>7)|(w[i-15]<<25)) ^ ((w[i-15]>>>18)|(w[i-15]<<14)) ^ (w[i-15]>>>3);
+      const s1 = ((w[i-2]>>>17)|(w[i-2]<<15)) ^ ((w[i-2]>>>19)|(w[i-2]<<13)) ^ (w[i-2]>>>10);
+      w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+    }
+    let a=h0, b=h1, c=h2, d=h3, e=h4, f=h5, g=h6, h=h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (h + S1 + ch + K256[i] + w[i]) >>> 0;
+      const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+    }
+    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+    h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+  }
+  const out = new Uint8Array(32), odv = new DataView(out.buffer);
+  [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, i) => odv.setUint32(i * 4, v, false));
+  return out;
+}
+
+function hmacSha256(key, msg) {
+  const bs = 64;
+  let k = key.length > bs ? sha256(key) : key;
+  const kPad = new Uint8Array(bs); kPad.set(k);
+  const oPad = new Uint8Array(bs + 32), iPad = new Uint8Array(bs + msg.length);
+  for (let i = 0; i < bs; i++) { oPad[i] = kPad[i] ^ 0x5c; iPad[i] = kPad[i] ^ 0x36; }
+  iPad.set(msg, bs); oPad.set(sha256(iPad), bs);
+  return sha256(oPad);
+}
+
+function pbkdf2Sha256(pwdBytes, saltBytes, iterations, dkLen) {
+  const nBlocks = Math.ceil(dkLen / 32), dk = new Uint8Array(nBlocks * 32);
+  for (let b = 1; b <= nBlocks; b++) {
+    const sb = new Uint8Array(saltBytes.length + 4);
+    sb.set(saltBytes);
+    sb[saltBytes.length] = (b >>> 24) & 0xff; sb[saltBytes.length+1] = (b >>> 16) & 0xff;
+    sb[saltBytes.length+2] = (b >>> 8) & 0xff; sb[saltBytes.length+3] = b & 0xff;
+    let u = hmacSha256(pwdBytes, sb);
+    const t = new Uint8Array(u);
+    for (let i = 1; i < iterations; i++) {
+      u = hmacSha256(pwdBytes, u);
+      for (let j = 0; j < 32; j++) t[j] ^= u[j];
+    }
+    dk.set(t, (b - 1) * 32);
+  }
+  return dk.slice(0, dkLen);
+}
+
+const SBOX = new Uint8Array([
+  0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
+  0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
+  0xb7,0xfd,0x93,0x26,0x36,0x3f,0xf7,0xcc,0x34,0xa5,0xe5,0xf1,0x71,0xd8,0x31,0x15,
+  0x04,0xc7,0x23,0xc3,0x18,0x96,0x05,0x9a,0x07,0x12,0x80,0xe2,0xeb,0x27,0xb2,0x75,
+  0x09,0x83,0x2c,0x1a,0x1b,0x6e,0x5a,0xa0,0x52,0x3b,0xd6,0xb3,0x29,0xe3,0x2f,0x84,
+  0x53,0xd1,0x00,0xed,0x20,0xfc,0xb1,0x5b,0x6a,0xcb,0xbe,0x39,0x4a,0x4c,0x58,0xcf,
+  0xd0,0xef,0xaa,0xfb,0x43,0x4d,0x33,0x85,0x45,0xf9,0x02,0x7f,0x50,0x3c,0x9f,0xa8,
+  0x51,0xa3,0x40,0x8f,0x92,0x9d,0x38,0xf5,0xbc,0xb6,0xda,0x21,0x10,0xff,0xf3,0xd2,
+  0xcd,0x0c,0x13,0xec,0x5f,0x97,0x44,0x17,0xc4,0xa7,0x7e,0x3d,0x64,0x5d,0x19,0x73,
+  0x60,0x81,0x4f,0xdc,0x22,0x2a,0x90,0x88,0x46,0xee,0xb8,0x14,0xde,0x5e,0x0b,0xdb,
+  0xe0,0x32,0x3a,0x0a,0x49,0x06,0x24,0x5c,0xc2,0xd3,0xac,0x62,0x91,0x95,0xe4,0x79,
+  0xe7,0xc8,0x37,0x6d,0x8d,0xd5,0x4e,0xa9,0x6c,0x56,0xf4,0xea,0x65,0x7a,0xae,0x08,
+  0xba,0x78,0x25,0x2e,0x1c,0xa6,0xb4,0xc6,0xe8,0xdd,0x74,0x1f,0x4b,0xbd,0x8b,0x8a,
+  0x70,0x3e,0xb5,0x66,0x48,0x03,0xf6,0x0e,0x61,0x35,0x57,0xb9,0x86,0xc1,0x1d,0x9e,
+  0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf,
+  0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16
+]);
+const RCON = [0x00,0x01,0x02,0x04,0x08,0x10,0x20,0x40,0x80,0x1b,0x36];
+const xtime = a => ((a & 0x80) ? ((a << 1) ^ 0x1b) : (a << 1)) & 0xff;
+
+function aes256KeyExp(key) {
+  const w = [];
+  for (let i = 0; i < 8; i++) w.push([key[i*4], key[i*4+1], key[i*4+2], key[i*4+3]]);
+  for (let i = 8; i < 60; i++) {
+    let t = w[i-1].slice();
+    if (i % 8 === 0) t = [SBOX[t[1]] ^ RCON[i/8], SBOX[t[2]], SBOX[t[3]], SBOX[t[0]]];
+    else if (i % 8 === 4) t = t.map(b => SBOX[b]);
+    w.push([w[i-8][0]^t[0], w[i-8][1]^t[1], w[i-8][2]^t[2], w[i-8][3]^t[3]]);
+  }
+  const rkeys = [];
+  for (let r = 0; r < 15; r++) rkeys.push(Uint8Array.from([].concat(...w.slice(r*4, r*4+4))));
+  return rkeys;
+}
+
+function aes256EncBlock(blk, rkeys) {
+  const s = new Uint8Array(16);
+  for (let i = 0; i < 16; i++) s[i] = blk[i] ^ rkeys[0][i];
+  for (let rnd = 1; rnd < 15; rnd++) {
+    for (let i = 0; i < 16; i++) s[i] = SBOX[s[i]];
+    let t = s[1]; s[1]=s[5]; s[5]=s[9]; s[9]=s[13]; s[13]=t;
+    t=s[2]; s[2]=s[10]; s[10]=t; t=s[6]; s[6]=s[14]; s[14]=t;
+    t=s[15]; s[15]=s[11]; s[11]=s[7]; s[7]=s[3]; s[3]=t;
+    if (rnd < 14) {
+      for (let c = 0; c < 4; c++) {
+        const i = c*4, a0=s[i], a1=s[i+1], a2=s[i+2], a3=s[i+3], x=a0^a1^a2^a3;
+        s[i]=a0^x^xtime(a0^a1); s[i+1]=a1^x^xtime(a1^a2);
+        s[i+2]=a2^x^xtime(a2^a3); s[i+3]=a3^x^xtime(a3^a0);
+      }
+    }
+    const rk = rkeys[rnd];
+    for (let i = 0; i < 16; i++) s[i] ^= rk[i];
+  }
+  return s;
+}
+
+function aes256Ctr(key, iv, data) {
+  const rkeys = aes256KeyExp(key), out = new Uint8Array(data.length), ctr = new Uint8Array(iv);
+  for (let off = 0; off < data.length; off += 16) {
+    const ks = aes256EncBlock(ctr, rkeys), n = Math.min(16, data.length - off);
+    for (let j = 0; j < n; j++) out[off + j] = data[off + j] ^ ks[j];
+    for (let k = 15; k >= 0; k--) { ctr[k] = (ctr[k] + 1) & 0xff; if (ctr[k] !== 0) break; }
+  }
+  return out;
+}
+
+function hexToBytes(hex) { const o = new Uint8Array(hex.length/2); for (let i=0;i<o.length;i++) o[i]=parseInt(hex.substr(i*2,2),16); return o; }
+function bytesToHex(b) { return Array.from(b).map(x => x.toString(16).padStart(2,'0')).join(''); }
+function b64ToBytes(b64) { const bin = atob(b64), o = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) o[i]=bin.charCodeAt(i); return o; }
+function utf8Bytes(str) { return new TextEncoder().encode(str); }
+function bytesToUtf8(b) { return new TextDecoder('utf-8').decode(b); }
+
+function renderHistogram(myScore) {
+  const bins = META.bins;
+  const maxCnt = Math.max(1, ...bins.map(b => b.count));
+  const W = 720, H = 235, padL = 40, padR = 20, padT = 34, padB = 36;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const barW = plotW / bins.length;
+  const xOf = v => padL + Math.max(0, Math.min(META.upper, v)) / META.upper * plotW;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block;border:1px solid #dddddd;background:#ffffff;">`;
+  const yTicks = Math.min(maxCnt, 5);
+  for (let t = 0; t <= yTicks; t++) {
+    const val = Math.round(maxCnt * t / yTicks);
+    const y = padT + plotH - (val / maxCnt) * plotH;
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e5e5e5"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#555555">${val}</text>`;
+  }
+
+  bins.forEach((b, i) => {
+    const x = padL + i * barW + 3;
+    const w = Math.max(4, barW - 6);
+    const h = (b.count / maxCnt) * plotH;
+    const y = padT + plotH - h;
+    const isMe = (myScore !== null) && (
+      (i === bins.length - 1) ? (myScore >= b.lo && myScore <= b.hi) : (myScore >= b.lo && myScore < b.hi)
+    );
+    const fill = isMe ? '#222222' : '#d9d9d9';
+    const stroke = isMe ? '#000000' : '#999999';
+    svg += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`;
+    if (b.count > 0) {
+      svg += `<text x="${x + w/2}" y="${y - 4}" text-anchor="middle" font-size="11" font-weight="${isMe ? '700' : '400'}" fill="#111111">${b.count}</text>`;
+    }
+    if (i % 2 === 0 || bins.length <= 12) {
+      svg += `<text x="${padL + i*barW}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#444444">${b.lo}</text>`;
+    }
+  });
+  svg += `<text x="${W-padR}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#444444">${META.upper}</text>`;
+  svg += `<line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="#222222" stroke-width="1.2"/>`;
+  svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#222222" stroke-width="1.2"/>`;
+
+  const avgX = xOf(META.avg);
+  const medX = xOf(META.med);
+  svg += `<line x1="${avgX}" y1="${padT}" x2="${avgX}" y2="${padT+plotH}" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,3"/>`;
+  svg += `<text x="${avgX}" y="${padT-16}" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">평균 ${META.avg}</text>`;
+
+  const medLabelY = Math.abs(avgX - medX) < 55 ? padT - 4 : padT - 16;
+  svg += `<line x1="${medX}" y1="${padT}" x2="${medX}" y2="${padT+plotH}" stroke="#666666" stroke-width="1.5" stroke-dasharray="2,2"/>`;
+  svg += `<text x="${medX}" y="${medLabelY}" text-anchor="middle" font-size="11" fill="#444444">중앙 ${META.med}</text>`;
+
+  if (myScore !== null) {
+    const mx = xOf(myScore);
+    svg += `<line x1="${mx}" y1="${padT+4}" x2="${mx}" y2="${padT+plotH}" stroke="#000000" stroke-width="2"/>`;
+    const boxX = Math.min(W-padR-72, Math.max(padL+2, mx-36));
+    svg += `<rect x="${boxX}" y="${padT+12}" width="72" height="19" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>`;
+    svg += `<text x="${boxX+36}" y="${padT+25}" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">본인 ${myScore}</text>`;
+  }
+
+  svg += `</svg>`;
+  document.getElementById('histChart').innerHTML = svg;
+}
+
+function showResult(rec) {
+  document.getElementById('loginCard').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('resWho').textContent = `${rec.name} (${rec.sid})`;
+  document.getElementById('resSub').textContent = `${rec.dept}` + (rec.section ? ` / ${rec.section}분반` : '');
+
+  const absentArea = document.getElementById('absentArea');
+  const summaryBody = document.getElementById('summaryBody');
+
+  if (!rec.taken) {
+    absentArea.innerHTML = `<div class="absent-box">중간고사 미응시(결시)로 기록되어 있습니다. 착오가 있을 경우 담당 교수에게 문의해 주시기 바랍니다.</div>`;
+    summaryBody.innerHTML = `<tr>
+      <td class="strong">미응시</td>
+      <td>-</td>
+      <td>${META.avg}</td>
+      <td>${META.med}</td>
+      <td>${META.max} / ${META.min}</td>
+    </tr>`;
+    renderHistogram(null);
+  } else {
+    absentArea.innerHTML = '';
+    summaryBody.innerHTML = `<tr>
+      <td class="strong">${rec.total}점</td>
+      <td class="strong">${rec.rank}등 / ${META.n_taken}명 (상위 ${rec.top_pct}%)</td>
+      <td>${META.avg}점</td>
+      <td>${META.med}점</td>
+      <td>${META.max} / ${META.min}</td>
+    </tr>`;
+    renderHistogram(rec.total);
+  }
+}
+
+function showErr(msg) {
+  const el = document.getElementById('errBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+let busy = false;
+function doLookup() {
+  if (busy) return;
+  const sid = document.getElementById('inpSid').value.replace(/\s+/g, '').trim();
+  const name = document.getElementById('inpName').value.replace(/\s+/g, '').trim().toLowerCase();
+  if (!sid || !name) {
+    showErr('학번과 성명을 모두 입력해 주세요.');
+    return;
+  }
+  const btn = document.getElementById('btnLookup');
+  document.getElementById('errBox').style.display = 'none';
+  busy = true;
+  btn.disabled = true;
+  btn.textContent = '확인 중...';
+
+  setTimeout(() => {
+    try {
+      const nk = `${sid}|${name}`;
+      const idxHex = bytesToHex(sha256(utf8Bytes(`IDX|${META.salt}|${nk}`))).slice(0, 32);
+      const b64 = VAULT[idxHex];
+      if (!b64) {
+        showErr('입력하신 학번과 성명이 일치하는 기록을 찾을 수 없습니다.');
+        return;
+      }
+      const raw = b64ToBytes(b64);
+      const iv = raw.slice(0, 16), mac = raw.slice(16, 48), ct = raw.slice(48);
+      const dk = pbkdf2Sha256(utf8Bytes(nk), hexToBytes(META.salt), META.iter, 64);
+      const encKey = dk.slice(0, 32), macKey = dk.slice(32, 64);
+      const ivCt = new Uint8Array(16 + ct.length);
+      ivCt.set(iv, 0); ivCt.set(ct, 16);
+      const calcMac = hmacSha256(macKey, ivCt);
+      let diff = 0;
+      for (let i = 0; i < 32; i++) diff |= (mac[i] ^ calcMac[i]);
+      if (diff !== 0) {
+        showErr('복호화 검증에 실패했습니다. 입력 정보를 다시 확인해 주세요.');
+        return;
+      }
+      const pt = aes256Ctr(encKey, iv, ct);
+      showResult(JSON.parse(bytesToUtf8(pt)));
+    } catch (e) {
+      showErr('조회 중 오류가 발생했습니다.');
+    } finally {
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = '조회';
+    }
+  }, 30);
+}
+
+document.getElementById('btnLookup').addEventListener('click', doLookup);
+['inpSid', 'inpName'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLookup();
+  });
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  document.getElementById('inpSid').value = '';
+  document.getElementById('inpName').value = '';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('loginCard').style.display = 'block';
+  document.getElementById('errBox').style.display = 'none';
+});
+</script>
+</body>
+</html>
