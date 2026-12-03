@@ -52,10 +52,11 @@ fetch(API).then(r=>r.json()).then(d=>{
   const n=G.reduce((a,p)=>a+p.names.length,0);
   document.getElementById('cnt').textContent=n+' alumni in industry & academia';
   const st=d.stories.slice(-3).reverse();
-  document.getElementById('st').innerHTML=(st.length?'<div class="st">'+st.map(s=>`<div class="s">${s.photo?`<img src="${s.photo}" alt="">`:''}<div><b>${esc(s.en)}</b><small>${esc(s.pos)}</small><p>“${esc(s.memory||s.now)}”</p></div></div>`).join('')+'</div>':'')+
+  document.getElementById('st').innerHTML=(st.length?'<div class="st">'+st.map(s=>`<div class="s">${s.photo?`<img src="${s.photo}" alt="" data-face>`:''}<div><b>${esc(s.en)}</b><small>${esc(s.pos)}</small><p>“${esc(s.memory||s.now)}”</p></div></div>`).join('')+'</div>':'')+
     `<div class="inv"><span>Are you an NIE LAB alumnus? Tell us where you are now and share a memory.</span><a href="${FORM}" target="_blank" rel="noopener">Share your story</a></div>`;
 }).catch(()=>{});
 </script>
+<script src="face.js"></script>
 <script src="ko.js"></script>
 </body>
 </html>

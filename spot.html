@@ -58,12 +58,13 @@ const now=new Date(),mi=now.getFullYear()*12+now.getMonth();
 document.getElementById('mo').textContent=now.toLocaleString('en-US',{month:'long',year:'numeric'});
 fetch(API).then(r=>r.json()).then(d=>{
   const L=d.spot.length?d.spot:d.cands,s=L[mi%L.length];
-  const ph=s.photo?`<img src="${s.photo}" alt="${esc(s.en)}">`:'<div class="ph"></div>';
+  const ph=s.photo?`<img src="${s.photo}" alt="${esc(s.en)}" data-face>`:'<div class="ph"></div>';
   document.getElementById('box').innerHTML=`<div class="card">${ph}<div><p class="nm">${esc(s.en)}</p>`+
     (d.spot.length?qa('My research',s.research)+qa('Best part of lab life',s.enjoy)+qa('Tip for future members',s.tip)+qa('Fun fact',s.fun)
                   :qa('Research',s.research)+qa('Hobby',s.hobby))+'</div></div>';
 }).catch(()=>{document.getElementById('box').innerHTML='<div class="ld">Could not load. Please refresh the page.</div>'});
 </script>
+<script src="face.js"></script>
 <script src="ko.js"></script>
 </body>
 </html>

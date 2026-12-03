@@ -1,0 +1,26 @@
+# 멤버 사진의 머리 끝·턱 끝을 매시간 계산해 faces.json을 갱신한다(face.js가 원형 틀 자르기에 쓴다)
+name: faces
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: faces
+jobs:
+  faces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet opencv-python-headless numpy
+      - run: python tools/faces.py
+      - run: |
+          git diff --quiet faces.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add faces.json
+          git commit -m 'faces.json: update face boxes'
+          git push

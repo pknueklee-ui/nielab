@@ -51,21 +51,6 @@ h2:first-of-type{margin-top:0}
 const API='https://script.google.com/macros/s/AKfycbwQ1zLyqlhWx-5i-VVdNoP1oInUUhwnRqPiLEOHH3Gw50bw8Gat0yg9bvZ90tz4OpHWyw/exec';
 const GROUPS=['Research Professor','Students']; // Alumni 페이지에서는 ['Alumni']
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// 신청서 원본 사진(pa)은 얼굴 위치·여백·검은 띠가 제각각이다 → 배경색(가장자리)과 다른 영역에서 머리 꼭대기·머리 폭을 찾아, 머리 폭이 원 지름의 60%·머리 꼭대기가 위 8%에 오도록 잘라 얼굴을 원 가운데에 둔다
-const fitFace=img=>{const go=()=>{const W=img.naturalWidth,H=img.naturalHeight;if(!W)return;
-  const n=100,m=Math.max(1,Math.round(H*n/W)),k=W/n,q=document.createElement('canvas');q.width=n;q.height=m;const x=q.getContext('2d');x.drawImage(img,0,0,n,m);
-  const d=x.getImageData(0,0,n,m).data,px=(c,r)=>{const i=(r*n+c)*4;return[d[i],d[i+1],d[i+2]]},row=r=>{let s=0,s2=0;for(let c=0;c<n;c++){const v=px(c,r);const g=(v[0]+v[1]+v[2])/3;s+=g;s2+=g*g}const mu=s/n;return[mu,Math.sqrt(Math.max(0,s2/n-mu*mu))]};
-  let t=0,b=m;while(t<m-1&&(([u,v])=>u<40&&v<20)(row(t)))t++;while(b>t+1&&(([u,v])=>u<40&&v<20)(row(b-1)))b--;
-  const hh=b-t,bd=[];for(let c=0;c<n;c++)for(const r of[t,t+1])bd.push(px(c,r));for(let r=t;r<t+hh/2;r++)for(const c of[0,1,n-2,n-1])bd.push(px(c,r));
-  const bg=[0,1,2].map(j=>{const a=bd.map(v=>v[j]).sort((p,q)=>p-q);return a[a.length>>1]});
-  const fg=(c,r)=>{const v=px(c,r);return Math.hypot(v[0]-bg[0],v[1]-bg[1],v[2]-bg[2])>45},cnt=[];for(let r=t;r<b;r++){let s=0;for(let c=0;c<n;c++)s+=fg(c,r);cnt.push(s)}
-  const y0=cnt.findIndex(v=>v>6);if(y0<0)return;
-  const hw0=Math.max(cnt[Math.min(hh-1,y0+Math.floor(.08*hh))],10),band=cnt.slice(y0+Math.floor(.2*hw0),y0+Math.floor(.6*hw0)+1).sort((p,q)=>p-q),hw=band.length?band[band.length>>1]:hw0;
-  let cs=0,cw=0;for(let r=y0+Math.floor(.2*hw);r<=Math.min(hh-1,y0+Math.floor(.6*hw));r++)for(let c=0;c<n;c++)if(fg(c,r+t)){cs+=c;cw++}
-  const cx=cw?cs/cw:n/2,s=hw/.6,S=s*k,X=cx*k-S/2,Y=Math.max(t*k,(y0+t-.08*s)*k),o=240,f=o/S,c=document.createElement('canvas');c.width=c.height=o;const g=c.getContext('2d');
-  g.fillStyle=`rgb(${bg})`;g.fillRect(0,0,o,o);g.save();g.beginPath();g.rect(0,0,o,o);g.clip();g.drawImage(img,0,t*k,W,(b-t)*k,-X*f,(t*k-Y)*f,W*f,(b-t)*k*f);g.restore();
-  img.removeAttribute('data-auto');img.src=c.toDataURL('image/jpeg',.9)};img.complete?go():img.addEventListener('load',go,{once:true})};
-new MutationObserver(()=>document.querySelectorAll('img[data-auto]').forEach(fitFace)).observe(document.body,{childList:true,subtree:true});
 const row=(k,v)=>v?`<div><dt>${k}:</dt> <dd>${esc(v)}</dd></div>`:'';
 function draw(d){
   let h=`<div class="pt"><h1>MEMBER</h1></div><div class="upd">Updated on ${esc(d.updated)}</div><iframe class="spotf" src="spot.html" title="Student spotlight"></iframe>`;
@@ -76,7 +61,7 @@ function draw(d){
     h+=`<div class="${g==='Alumni'?'two':''}">`;
     for(const m of ms){
       const period=g==='Alumni'?(m.start?`${m.start} – ${m.end}`:''):(m.start?`${m.start} ~`:'');
-      h+=`<div class="m">${m.photo?`<img src="${m.photo}" alt="${esc(m.en)}" loading="lazy"${m.pa?' data-auto':''}>`:'<div class="ph"></div>'}<div>
+      h+=`<div class="m">${m.photo?`<img src="${m.photo}" alt="${esc(m.en)}" loading="lazy" data-face>`:'<div class="ph"></div>'}<div>
         <h3>${esc(m.name)}, ${esc(m.en)}</h3><dl>
         ${row('Hobby',m.hobby)}${m.good||m.mbti?`<div><dt>${m.good?'Specialty':'MBTI'}:</dt> <dd>${esc(m.good||m.mbti)}${m.good&&m.mbti?' &nbsp;·&nbsp; <b>MBTI</b> '+esc(m.mbti):''}</dd></div>`:''}${row('Research interest',m.research)}${row('Goal at NIE LAB',m.goal)}
         ${row(g==='Alumni'?'Period':'Starting from',period)}${row('Current affiliation',m.affil)}
@@ -120,5 +105,6 @@ function draw(d){
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);new ResizeObserver(f).observe(document.body);f();
 })();
 </script>
+<script src="face.js"></script>
 <script src="ko.js"></script>
 </body></html>
