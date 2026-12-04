@@ -1,10 +1,11 @@
 // 인물 사진(img[data-face]) 원형 틀 맞추기: 얼굴 타원(이마 선~턱 끝, 양 볼)이 원 지름의 폭 64.5%·높이 81%, 원 가운데.
 // 얼굴 타원은 tools/faces.py(GitHub Actions, 매시간)가 YuNet 얼굴 검출·랜드마크로 계산해 faces.json에 둔다(키: 사진 data URI의 끝 24자).
 // faces.json에 없는 사진(막 들어온 사진)은 배경색과 다른 영역에서 머리 끝·머리 폭을 찾아 머리 폭=지름 57%, 꼭대기=위 10%로 근사한다.
+// 사진마다 한 번만 처리한다(load 대기 중 여러 번 예약되면 자른 사진을 다시 잘라 얼굴이 작아졌다).
 // 위아래 검은 띠(폰 캡처)는 먼저 걷고, 사진이 모자라는 아래쪽은 맨 아랫줄을 늘여 채운다. 근사 방식은 배경이 단색이 아니면 손대지 않는다.
 (()=>{
 const HW=.57,TOP=.10,O=240;let FACES=null;
-const fit=img=>{const go=()=>{img.removeAttribute('data-face');const W=img.naturalWidth,H=img.naturalHeight;if(!W)return;
+const fit=img=>{if(img._face)return;img._face=1;const go=()=>{img.removeAttribute('data-face');const W=img.naturalWidth,H=img.naturalHeight;if(!W)return;
   const n=100,m=Math.max(1,Math.round(H*n/W)),k=W/n,q=document.createElement('canvas');q.width=n;q.height=m;const x=q.getContext('2d');x.drawImage(img,0,0,n,m);
   let d;try{d=x.getImageData(0,0,n,m).data}catch(e){return}
   const px=(c,r)=>{const i=(r*n+c)*4;return[d[i],d[i+1],d[i+2]]};
