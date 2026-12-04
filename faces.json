@@ -17,15 +17,6 @@
 "x": 0.0559,
 "y": 0.0164
 },
-"3P8ATFtqB/dD0xAB5Q9MB//Z": {
-"ch": 0.8122,
-"en": "Da Yeong Kim",
-"fw": 0.4455,
-"ht": 0.0,
-"s": 1.0027,
-"x": -0.0063,
-"y": -0.0902
-},
 "3Y6VFByBG7ZBsP6VNFbP/9k=": {
 "ch": 0.8201,
 "en": "Minseo Park",
@@ -206,6 +197,15 @@
 "x": -0.0004,
 "y": -0.0737
 },
+"Ukebbf31EBURrUkPhNND/9k=": {
+"ch": 0.6389,
+"en": "Hyeon Seong Yun",
+"fw": 0.4712,
+"ht": 0.0625,
+"s": 0.9988,
+"x": -0.0097,
+"y": -0.0015
+},
 "VULaclnneCEzh6iANLRbf//Z": {
 "ch": 0.8237,
 "en": "Seon Yeong Lee",
@@ -286,6 +286,15 @@
 "s": 1.0169,
 "x": -0.0132,
 "y": -0.0332
+},
+"gqYMgVIbTQXPnUBUANqD/9k=": {
+"ch": 0.5525,
+"en": "Da Yeong Kim",
+"fw": 0.3798,
+"ht": 0.0542,
+"s": 0.8202,
+"x": 0.1153,
+"y": -0.0012
 },
 "htmKfNz180VqdqIOQCD/2Q==": {
 "ch": 0.7995,
@@ -439,14 +448,5 @@
 "s": 0.9184,
 "x": 0.0432,
 "y": -0.0243
-},
-"z2SW+By8kE9budzzQZAKD//Z": {
-"ch": 0.8375,
-"en": "Hyeon Seong Yun",
-"fw": 0.4733,
-"ht": 0.0833,
-"s": 0.931,
-"x": 0.0325,
-"y": -0.0005
 }
 }
