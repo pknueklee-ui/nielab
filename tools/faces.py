@@ -1,6 +1,6 @@
 # 멤버 피드의 인물 사진마다 원형 틀 자르기 상자를 계산해 faces.json에 쓴다(GitHub Actions가 매시간 실행).
-# 얼굴 타원(이마 선~턱 끝, 양 볼)을 YuNet 얼굴 검출과 눈·입 랜드마크로 추정하고, 사용자가 정한 그림대로
-# 원 지름의 폭 64.5%·높이 81% 타원 안에 들어가게, 원 가운데에 놓는다. 머리카락은 기준에서 뺀다. 값은 사진 폭·높이에 대한 비율.
+# 얼굴 면적(머리털 끝~턱 끝, 양 볼)을 YuNet 얼굴 검출·랜드마크와 배경 분리로 추정하고, 사용자가 정한 그림대로
+# 원 지름의 폭 64.5%·높이 81% 타원 안에 들어가게, 원 가운데에 놓는다. 값은 사진 폭·높이에 대한 비율.
 import base64, json, os, sys, urllib.error, urllib.request
 import cv2, numpy as np
 
@@ -26,6 +26,29 @@ def feed():
     return json.load(urllib.request.urlopen(loc, timeout=120))
 
 
+def hair_top(img, ex, ey, fw, chin):
+    # 배경이 단색이면 배경 분리로, 아니거나 머리가 사진 위끝에 닿으면 머리 비율(눈~머리끝 = 눈~턱의 1.2배, 50장 실측 중앙값)로 추정
+    h, w = img.shape[:2]
+    est = ey - 1.2 * (chin - ey)
+    a = img.astype(float)
+    k = max(2, w // 50)
+    border = np.concatenate([a[:k].reshape(-1, 3), a[:h // 2, :k].reshape(-1, 3), a[:h // 2, -k:].reshape(-1, 3)])
+    bg = np.median(border, 0)
+    dev = np.sqrt(((border - bg) ** 2).sum(1))
+    if np.median(dev) > 18 or np.mean(dev < 45) < .7:
+        return est
+    x0, x1 = int(max(0, ex - .25 * fw)), int(min(w, ex + .25 * fw))
+    fg = (np.sqrt(((a[:, x0:x1] - bg) ** 2).sum(2)) > 45).mean(1)
+    y, miss = int(ey), 0
+    while y > 0 and miss < max(2, h // 100):
+        y -= 1
+        miss = miss + 1 if fg[y] < .3 else 0
+    if y == 0 and miss == 0:
+        return min(0, est)
+    # 배경이 아니라 옆머리를 배경으로 잡으면 이마 선에서 멈춘다(눈~머리끝이 눈~턱의 0.8배 미만): 비율로 추정
+    return est if ey - (y + miss) < .8 * (chin - ey) else y + miss
+
+
 def box(img, det):
     h, w = img.shape[:2]
     s = max(1, 480 / max(h, w))
@@ -40,15 +63,15 @@ def box(img, det):
     mouth_y = (f[11] + f[13]) / 2
     # 턱 끝: 입~턱 ≈ 눈~입의 0.55배(50장 실측). YuNet 상자 아래끝과 평균해 흔들림을 줄인다
     chin = (y + fh + mouth_y + .55 * (mouth_y - eye_y)) / 2
-    # 얼굴 타원(이마 선~턱 끝, 양 볼): 눈은 얼굴 높이의 위에서 45% 지점(앞머리에 가려도 비율로 추정), 폭은 YuNet 상자 폭
-    fh2 = (chin - eye_y) / .55
-    ftop = chin - fh2
-    # 지름: 얼굴 타원이 원의 폭 FW·높이 FH 안에 들어가는 최소 크기, 타원 중심을 원 중심(세로 CY)에
+    # 머리털 끝: 눈 높이에서 위로, 얼굴 폭 가운데 띠가 배경색과 다른 동안 올라간다
+    ht = hair_top(img, eye_x, eye_y, fw, chin)
+    # 지름: 얼굴 면적(머리털 끝~턱 끝, 양 볼)이 원의 폭 FW·높이 FH 안에 들어가는 최소 크기, 중심을 원 중심(세로 CY)에
+    fh2 = chin - ht
     S = max(fw / FW, fh2 / FH)
     X = eye_x - S / 2
-    Y = ftop + fh2 / 2 - CY * S
+    Y = ht + fh2 / 2 - CY * S
     r = lambda v: round(float(v), 4)
-    return {'x': r(X / w), 'y': r(Y / h), 's': r(S / w), 'ft': r(ftop / h), 'ch': r(chin / h), 'fw': r(fw / w)}
+    return {'x': r(X / w), 'y': r(Y / h), 's': r(S / w), 'ht': r(ht / h), 'ch': r(chin / h), 'fw': r(fw / w)}
 
 
 def main():

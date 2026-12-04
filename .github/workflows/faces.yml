@@ -1,4 +1,4 @@
-# 멤버 사진의 머리 끝·턱 끝을 매시간 계산해 faces.json을 갱신한다(face.js가 원형 틀 자르기에 쓴다)
+# 멤버 사진의 머리털 끝·턱 끝·양 볼을 매시간 계산해 faces.json을 갱신한다(face.js가 원형 틀 자르기에 쓴다)
 name: faces
 on:
   schedule:
